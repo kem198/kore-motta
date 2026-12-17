@@ -2934,4 +2934,34 @@ test.describe("Todo ページのテスト", () => {
       ).toBeVisible();
     });
   });
+
+  test.describe("ダークモード", () => {
+    test("メニューからダークモードに切り替えると、再読み込み後も維持されること", async ({
+      page,
+    }) => {
+      // Arrange
+      await navigateToTodoPage(page);
+
+      // Act
+      await page.getByRole("button", { name: "グローバルメニュー" }).click();
+      await page.getByRole("menuitem", { name: "ダークモード" }).click();
+
+      // Assert (ダークモードになること)
+      await expect(page.locator("html")).toHaveClass(/dark/);
+
+      // Act (再読み込みする)
+      await page.reload();
+
+      // Assert (ダークモードが維持されること)
+      await expect(page.locator("html")).toHaveClass(/dark/);
+
+      // Act (ライトモードに戻す)
+      await page.getByRole("button", { name: "グローバルメニュー" }).click();
+      await page.getByRole("menuitem", { name: "ライトモード" }).click();
+
+      // Assert
+      await expect(page.locator("html")).not.toHaveClass(/dark/);
+    });
+  });
+
 });
