@@ -8,6 +8,7 @@ import { TodoAppHeaderMenu } from "@/components/shared/todo-app-header-menu";
 import { TodoAppNavigation } from "@/components/shared/todo-app-navigation";
 import { TodoForm } from "@/components/shared/todo-form";
 import { TodoList } from "@/components/shared/todo-list";
+import { TodoProgressPill } from "@/components/shared/todo-progress-pill";
 import { Separator } from "@/components/ui/separator";
 import { DEFAULT_CATEGORY_ID } from "@/constants/categories";
 import { MESSAGES } from "@/constants/messages";
@@ -404,6 +405,8 @@ export function TodoApp() {
       </header>
 
       <main className="min-h-0 flex-1 overflow-y-auto overscroll-y-contain">
+        {isLoaded && <TodoProgressPill todos={visibleTodos} />}
+
         <TodoList
           todos={visibleTodos}
           categories={appStorage.data.categories}
