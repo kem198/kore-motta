@@ -99,3 +99,19 @@ export function deleteCategory(
     ),
   };
 }
+
+/**
+ * Todo の完了数と総数を返す。
+ *
+ * @param todos 対象の Todo
+ * @returns 完了数と総数
+ */
+export function getTodoProgress(todos: Todo[]): {
+  completedCount: number;
+  totalCount: number;
+} {
+  return {
+    completedCount: todos.filter((todo) => todo.completed).length,
+    totalCount: todos.length,
+  };
+}
