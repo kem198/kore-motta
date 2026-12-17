@@ -2934,4 +2934,70 @@ test.describe("Todo ページのテスト", () => {
       ).toBeVisible();
     });
   });
+
+  test.describe("進捗表示", () => {
+    test("選択中カテゴリの完了数が表示され、完了すると数が増えること", async ({
+      page,
+    }) => {
+      // Arrange
+        const appStorage: AppStorage = {
+          version: 2,
+          data: {
+            settings: { todoTogglePosition: "left" },
+            todos: [
+              {
+                id: "todo-1",
+                name: "カギ",
+                order: 0,
+                categoryId: DEFAULT_CATEGORY_ID,
+                completed: true,
+              },
+              {
+                id: "todo-2",
+                name: "財布",
+                order: 1,
+                categoryId: DEFAULT_CATEGORY_ID,
+                completed: false,
+              },
+              {
+                id: "todo-3",
+                name: "別カテゴリのアイテム",
+                order: 0,
+                categoryId: "another-category",
+                completed: true,
+              },
+            ],
+            categories: [
+              ...DEFAULT_CATEGORIES_STORAGE,
+              { id: "another-category", name: "別カテゴリ" },
+            ],
+            lastMarkedAllIncompleteAt: new Date(
+              "2026-08-24T00:00:00+09:00",
+            ).toISOString(),
+            lastSelectedCategoryId: DEFAULT_CATEGORY_ID,
+          },
+        };
+      await navigateToTodoPage(page, { storage: appStorage });
+
+      // Assert (選択中カテゴリのみの完了数が表示されること)
+      await expect(
+        page.getByRole("status", {
+          name: "選択中カテゴリの進捗: 1/2 完了",
+        }),
+      ).toBeVisible();
+
+      // Act
+      await page
+        .getByRole("button", { name: "完了状態を切り替え: 財布" })
+        .click();
+
+      // Assert
+      await expect(
+        page.getByRole("status", {
+          name: "選択中カテゴリの進捗: 2/2 完了",
+        }),
+      ).toBeVisible();
+    });
+  });
+
 });
