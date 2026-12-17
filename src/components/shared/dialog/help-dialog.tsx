@@ -117,6 +117,15 @@ const ISSUES: ListItem[] = [
 
 const CHANGELOG = [
   {
+    version: "v0.7.0",
+    date: "2026-12-17",
+    changes: [
+      {
+        text: "アイテム設定ダイアログからもアイテムを削除できるようにしました。",
+      },
+    ],
+  },
+  {
     version: "v0.4.1",
     date: "2026-09-03",
     changes: [

@@ -14,6 +14,7 @@ export const MESSAGES = {
     import: "インポート",
     export: "エクスポート",
     delete: "削除",
+    deleteItem: "アイテムを削除",
     unset: "未設定",
   },
 
@@ -22,6 +23,7 @@ export const MESSAGES = {
     deleteItem: {
       title: "アイテムの削除",
       description: "下記のアイテムを削除します。",
+      confirmTitle: (name: string) => `アイテム「${name}」を削除しますか？`,
     },
     reset: {
       title: "登録内容の初期化",

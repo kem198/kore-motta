@@ -2934,4 +2934,96 @@ test.describe("Todo ページのテスト", () => {
       ).toBeVisible();
     });
   });
+
+  test.describe("アイテム設定ダイアログでの削除", () => {
+    test("アイテム設定ダイアログから確認を経て Todo を削除できること", async ({
+      page,
+    }) => {
+      // Arrange
+        const appStorage: AppStorage = {
+          version: 2,
+          data: {
+            settings: { todoTogglePosition: "left" },
+            todos: [
+              {
+                id: "dummy-todo",
+                name: "dummy",
+                order: 0,
+                categoryId: DEFAULT_CATEGORY_ID,
+                completed: false,
+              },
+            ],
+            categories: DEFAULT_CATEGORIES_STORAGE,
+            lastMarkedAllIncompleteAt: new Date(
+              "2026-08-24T00:00:00+09:00",
+            ).toISOString(),
+            lastSelectedCategoryId: DEFAULT_CATEGORY_ID,
+          },
+        };
+      await navigateToTodoPage(page, { storage: appStorage });
+      await page.getByRole("button", { name: "編集: dummy" }).click();
+      await page.getByRole("button", { name: "アイテムを削除" }).click();
+
+      // Assert (確認ダイアログが表示されること)
+      await expect(
+        page.getByText("アイテム「dummy」を削除しますか？"),
+      ).toBeVisible();
+
+      // Act
+      await page.getByRole("button", { name: "削除", exact: true }).click();
+
+      // Assert (表示が正しいこと)
+      await expect(
+        assertScope.getByText("dummy", { exact: true }),
+      ).not.toBeVisible();
+
+      // Assert (データストアへ登録されていないこと)
+      const persisted: AppStorage = await getAppStorage(page);
+      expect(persisted.data.todos).toHaveLength(0);
+    });
+
+    test("削除の確認をキャンセルすると Todo が削除されないこと", async ({
+      page,
+    }) => {
+      // Arrange
+        const appStorage: AppStorage = {
+          version: 2,
+          data: {
+            settings: { todoTogglePosition: "left" },
+            todos: [
+              {
+                id: "dummy-todo",
+                name: "dummy",
+                order: 0,
+                categoryId: DEFAULT_CATEGORY_ID,
+                completed: false,
+              },
+            ],
+            categories: DEFAULT_CATEGORIES_STORAGE,
+            lastMarkedAllIncompleteAt: new Date(
+              "2026-08-24T00:00:00+09:00",
+            ).toISOString(),
+            lastSelectedCategoryId: DEFAULT_CATEGORY_ID,
+          },
+        };
+      await navigateToTodoPage(page, { storage: appStorage });
+      await page.getByRole("button", { name: "編集: dummy" }).click();
+      await page.getByRole("button", { name: "アイテムを削除" }).click();
+
+      // Act
+      await page
+        .getByRole("button", { name: "キャンセル", exact: true })
+        .last()
+        .click();
+
+      // Assert (アイテム設定ダイアログに戻り、Todo が残っていること)
+      await expect(
+        page.getByText("アイテム設定", { exact: true }),
+      ).toBeVisible();
+
+      const persisted: AppStorage = await getAppStorage(page);
+      expect(persisted.data.todos).toHaveLength(1);
+    });
+  });
+
 });
