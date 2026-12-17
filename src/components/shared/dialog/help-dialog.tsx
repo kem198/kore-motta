@@ -117,6 +117,15 @@ const ISSUES: ListItem[] = [
 
 const CHANGELOG = [
   {
+    version: "v0.6.0",
+    date: "2026-12-17",
+    changes: [
+      {
+        text: "ダークモードに対応しました。メニューから切り替えられます。",
+      },
+    ],
+  },
+  {
     version: "v0.4.1",
     date: "2026-09-03",
     changes: [
