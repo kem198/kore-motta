@@ -22,9 +22,12 @@ import {
   DownloadIcon,
   EllipsisVerticalIcon,
   LightbulbIcon,
+  MoonIcon,
   RefreshCcwIcon,
+  SunIcon,
   UploadIcon,
 } from "lucide-react";
+import { useTheme } from "next-themes";
 import { ComponentPropsWithoutRef, useState } from "react";
 
 export type TodoAppHeaderMenuProps = {
@@ -44,6 +47,9 @@ export function TodoAppHeaderMenu({
   const [isTipsDialogOpen, setIsTipsDialogOpen] = useState(false);
   const [isImportDialogOpen, setIsImportDialogOpen] = useState(false);
   const [isExportDialogOpen, setIsExportDialogOpen] = useState(false);
+
+  const { resolvedTheme, setTheme } = useTheme();
+  const isDarkMode = resolvedTheme === "dark";
 
   return (
     <>
@@ -79,6 +85,14 @@ export function TodoAppHeaderMenu({
                 aria-label="便利な使い方"
               >
                 <LightbulbIcon /> 便利な使い方
+              </DropdownMenuItem>
+
+              <DropdownMenuItem
+                onClick={() => setTheme(isDarkMode ? "light" : "dark")}
+                aria-label={isDarkMode ? "ライトモード" : "ダークモード"}
+              >
+                {isDarkMode ? <SunIcon /> : <MoonIcon />}
+                {isDarkMode ? "ライトモード" : "ダークモード"}
               </DropdownMenuItem>
             </DropdownMenuGroup>
 
