@@ -117,6 +117,15 @@ const ISSUES: ListItem[] = [
 
 const CHANGELOG = [
   {
+    version: "v0.5.0",
+    date: "2026-12-17",
+    changes: [
+      {
+        text: "選択中のカテゴリの完了数を表示するようにしました。",
+      },
+    ],
+  },
+  {
     version: "v0.4.1",
     date: "2026-09-03",
     changes: [
