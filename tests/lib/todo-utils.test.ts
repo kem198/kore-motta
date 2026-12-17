@@ -1,6 +1,10 @@
 import { describe, expect, test } from "vitest";
 
-import { deleteCategory, reorderTodos } from "@/lib/todo-utils";
+import {
+  deleteCategory,
+  getTodoProgress,
+  reorderTodos,
+} from "@/lib/todo-utils";
 import { AppStorage } from "@/schemas/app-storage-schema";
 import { Todo } from "@/schemas/todo-schema";
 
@@ -138,5 +142,33 @@ describe("deleteCategory", () => {
 
     // Assert
     expect(result).toBe(data);
+  });
+});
+
+describe("getTodoProgress", () => {
+  test("完了数と総数を返す", () => {
+    // Arrange
+    const todos = [
+      createTodo("todo-1", 0, true),
+      createTodo("todo-2", 1, false),
+      createTodo("todo-3", 2, true),
+    ];
+
+    // Act
+    const result = getTodoProgress(todos);
+
+    // Assert
+    expect(result).toEqual({ completedCount: 2, totalCount: 3 });
+  });
+
+  test("Todo がない場合は完了数と総数がともに 0 になる", () => {
+    // Arrange
+    const todos: Todo[] = [];
+
+    // Act
+    const result = getTodoProgress(todos);
+
+    // Assert
+    expect(result).toEqual({ completedCount: 0, totalCount: 0 });
   });
 });
