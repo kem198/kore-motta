@@ -5,6 +5,7 @@ import {
   AlertDialogAction,
   AlertDialogCancel,
   AlertDialogContent,
+  AlertDialogDescription,
   AlertDialogFooter,
   AlertDialogHeader,
   AlertDialogTitle,
@@ -81,6 +82,10 @@ function TodoItemActions({
             <AlertDialogTitle>
               {MESSAGES.dialogs.deleteItem.confirmTitle(todo.name)}
             </AlertDialogTitle>
+
+            <AlertDialogDescription>
+              {MESSAGES.warnings.irreversible}
+            </AlertDialogDescription>
           </AlertDialogHeader>
 
           <AlertDialogFooter>

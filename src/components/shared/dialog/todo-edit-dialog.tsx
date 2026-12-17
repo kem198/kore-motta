@@ -6,6 +6,7 @@ import {
   AlertDialogAction,
   AlertDialogCancel,
   AlertDialogContent,
+  AlertDialogDescription,
   AlertDialogFooter,
   AlertDialogHeader,
   AlertDialogTitle,
@@ -247,6 +248,10 @@ export function TodoEditDialog({
             <AlertDialogTitle>
               {MESSAGES.dialogs.deleteItem.confirmTitle(todo.name)}
             </AlertDialogTitle>
+
+            <AlertDialogDescription>
+              {MESSAGES.warnings.irreversible}
+            </AlertDialogDescription>
           </AlertDialogHeader>
 
           <AlertDialogFooter>
