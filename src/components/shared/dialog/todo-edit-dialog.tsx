@@ -89,6 +89,8 @@ export function TodoEditDialog({
         memo: todo.memo ?? "",
       });
       setCategoryId(todo.categoryId);
+    } else {
+      setIsDeleteConfirmOpen(false);
     }
   };
 
