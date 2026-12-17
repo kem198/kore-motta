@@ -117,7 +117,7 @@ const ISSUES: ListItem[] = [
 
 const CHANGELOG = [
   {
-    version: "v0.7.0",
+    version: "v0.5.0",
     date: "2026-12-17",
     changes: [
       {
