@@ -236,36 +236,37 @@ export function TodoEditDialog({
               {MESSAGES.actions.update}
             </Button>
           </DialogFooter>
+
+          <AlertDialog
+            open={isDeleteConfirmOpen}
+            onOpenChange={setIsDeleteConfirmOpen}
+          >
+            <AlertDialogContent>
+              <AlertDialogHeader>
+                <AlertDialogTitle>
+                  {MESSAGES.dialogs.deleteItem.confirmTitle(todo.name)}
+                </AlertDialogTitle>
+
+                <AlertDialogDescription>
+                  {MESSAGES.warnings.irreversible}
+                </AlertDialogDescription>
+              </AlertDialogHeader>
+
+              <AlertDialogFooter>
+                <AlertDialogCancel>{MESSAGES.actions.cancel}</AlertDialogCancel>
+
+                <AlertDialogAction
+                  variant="destructive"
+                  onClick={handleDeleteConfirm}
+                >
+                  {MESSAGES.actions.delete}
+                </AlertDialogAction>
+              </AlertDialogFooter>
+            </AlertDialogContent>
+          </AlertDialog>
         </DialogContent>
       </Dialog>
 
-      <AlertDialog
-        open={isDeleteConfirmOpen}
-        onOpenChange={setIsDeleteConfirmOpen}
-      >
-        <AlertDialogContent>
-          <AlertDialogHeader>
-            <AlertDialogTitle>
-              {MESSAGES.dialogs.deleteItem.confirmTitle(todo.name)}
-            </AlertDialogTitle>
-
-            <AlertDialogDescription>
-              {MESSAGES.warnings.irreversible}
-            </AlertDialogDescription>
-          </AlertDialogHeader>
-
-          <AlertDialogFooter>
-            <AlertDialogCancel>{MESSAGES.actions.cancel}</AlertDialogCancel>
-
-            <AlertDialogAction
-              variant="destructive"
-              onClick={handleDeleteConfirm}
-            >
-              {MESSAGES.actions.delete}
-            </AlertDialogAction>
-          </AlertDialogFooter>
-        </AlertDialogContent>
-      </AlertDialog>
     </>
   );
 }
