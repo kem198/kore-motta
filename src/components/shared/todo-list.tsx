@@ -79,7 +79,7 @@ function TodoItemActions({
         <AlertDialogContent>
           <AlertDialogHeader>
             <AlertDialogTitle>
-              {`アイテム「${todo.name}」を削除しますか？`}
+              {MESSAGES.dialogs.deleteItem.confirmTitle(todo.name)}
             </AlertDialogTitle>
           </AlertDialogHeader>
 

@@ -105,9 +105,9 @@ export function TodoEditDialog({
   };
 
   const handleDeleteConfirm = () => {
-    onDelete(todo);
     setIsDeleteConfirmOpen(false);
     setOpen(false);
+    onDelete(todo);
   };
 
   return (
@@ -217,7 +217,7 @@ export function TodoEditDialog({
                 variant="destructive"
                 onClick={() => setIsDeleteConfirmOpen(true)}
               >
-                アイテムを削除
+                {MESSAGES.actions.deleteItem}
               </Button>
             </FieldSet>
           </form>
@@ -245,7 +245,7 @@ export function TodoEditDialog({
         <AlertDialogContent>
           <AlertDialogHeader>
             <AlertDialogTitle>
-              {`アイテム「${todo.name}」を削除しますか？`}
+              {MESSAGES.dialogs.deleteItem.confirmTitle(todo.name)}
             </AlertDialogTitle>
           </AlertDialogHeader>
 
