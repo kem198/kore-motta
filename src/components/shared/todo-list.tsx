@@ -168,7 +168,12 @@ function TodoItem({
         />
       </div>
 
-      <TodoEditDialog todo={todo} categories={categories} onSave={onUpdate}>
+      <TodoEditDialog
+        todo={todo}
+        categories={categories}
+        onSave={onUpdate}
+        onDelete={onDelete}
+      >
         <button
           type="button"
           className="group hover:bg-accent flex min-w-0 flex-1 cursor-pointer flex-col justify-center gap-1 self-stretch rounded-md border border-transparent px-2 text-left text-sm transition-colors duration-100"
